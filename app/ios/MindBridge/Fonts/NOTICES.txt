@@ -1,0 +1,28 @@
+MindBridge — Font assets
+
+This directory bundles 3 variable-font TTFs from github.com/google/fonts
+(canonical source, supply-chain-scorecarded). All three are licensed under
+the SIL Open Font License v1.1 (full text in OFL.txt).
+
+Per OFL §2 redistribution requirements, the following copyright strings
+apply:
+
+NotoSansDevanagari.ttf
+  Copyright 2022 The Noto Project Authors
+  (https://github.com/notofonts/devanagari)
+
+Inter.ttf
+  Copyright 2020 The Inter Project Authors
+  (https://github.com/rsms/inter)
+
+JetBrainsMono.ttf
+  Copyright 2020 The JetBrains Mono Project Authors
+  (https://github.com/JetBrains/JetBrainsMono)
+
+License: SIL Open Font License v1.1 (https://openfontlicense.org)
+Source:  github.com/google/fonts (canonical, supply-chain-scorecarded)
+sha256:  see FONTS.sha256
+
+The OFL permits these fonts to be bundled with proprietary software
+(MindBridge is Apache 2.0). Modified versions cannot be sold standalone
+under the same name (Reserved Font Name protection).

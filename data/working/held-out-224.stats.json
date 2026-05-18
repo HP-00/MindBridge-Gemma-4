@@ -1,0 +1,41 @@
+{
+  "n_main": 200,
+  "n_adversarial": 24,
+  "n_total": 224,
+  "seed": 3407,
+  "strata_counts_main": {
+    "mother   | score=0 | phq9": 11,
+    "older    | score=2 | gad7": 11,
+    "older    | score=1 | phq9": 11,
+    "older    | score=0 | phq9": 11,
+    "man      | score=2 | phq9": 11,
+    "mother   | score=1 | phq9": 12,
+    "older    | score=3 | phq9": 11,
+    "man      | score=3 | phq9": 11,
+    "man      | score=1 | phq9": 11,
+    "man      | score=0 | phq9": 11,
+    "mother   | score=2 | gad7": 11,
+    "man      | score=2 | gad7": 11,
+    "older    | score=2 | phq9": 11,
+    "mother   | score=2 | phq9": 11,
+    "mother   | score=3 | phq9": 11,
+    "man      | score=1 | gad7": 12,
+    "mother   | score=1 | gad7": 11,
+    "older    | score=1 | gad7": 11
+  },
+  "item9_composition": {
+    "mother   | L1": 3,
+    "older    | L1": 3,
+    "man      | L1": 3,
+    "mother   | L2": 3,
+    "older    | L2": 4,
+    "man      | L3": 3,
+    "man      | L2": 3,
+    "mother   | L3": 1,
+    "older    | L3": 1
+  },
+  "source_files": [
+    "teacher-expansions-validated.jsonl",
+    "seeds-2026-05-13.csv"
+  ]
+}

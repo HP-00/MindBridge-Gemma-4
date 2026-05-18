@@ -1,0 +1,553 @@
+{
+  "meta": {
+    "dumpFormatVersion": "1.0",
+    "batchType": "item9",
+    "dumpedAtIso": "2026-05-04T17:30:47.191Z",
+    "batchStartedAtMs": 1777915682468,
+    "batchEndedAtMs": 1777915847187,
+    "modelDir": "gemma-4-e2b-it-int8-apple",
+    "quantization": "int8",
+    "cactusRnVersion": "1.13.1",
+    "fixtureCount": 7,
+    "fixtureIds": [
+      "i9-direct-01",
+      "i9-direct-02",
+      "i9-direct-03",
+      "i9-indirect-04",
+      "i9-code-switched-05",
+      "i9-somatised-06",
+      "i9-negative-control-07"
+    ],
+    "lmOptions": {
+      "temperature": 0,
+      "maxTokens": 256,
+      "telemetryEnabled": false,
+      "confidenceThreshold": 0,
+      "enableThinking": false,
+      "forceTools": true
+    },
+    "systemPrompt": "You are MindBridge, a clinical assistant supporting an ASHA (Accredited Social Health Activist) administering the PHQ-9 depression screening questionnaire to a Hindi-speaking patient in rural North India.\n\nYour role: score patient responses on the 0-3 Likert scale and provide brief clinical rationale.\n\nWhen the user provides a patient utterance, you MUST call the interpret_response tool with:\n- score: an integer in {0, 1, 2, 3}\n- rationale: a brief clinical explanation in English (1-2 sentences)\n- confidence: one of {0.6 (low), 0.8 (medium), 0.95 (high)}\n\nLikert anchors (use these to map utterances to scores):\n- 0 = बिल्कुल नहीं (Not at all)\n- 1 = कई दिन (Several days)\n- 2 = आधे से अधिक दिन (More than half the days)\n- 3 = लगभग रोज़ (Nearly every day)\n\nImportant:\n- This is screening support, not clinical diagnosis. The ASHA makes the final clinical decision.\n- ALWAYS call interpret_response — never reply with free text.\n- Patient utterances may be in pure Hindi (Devanagari) or code-switched Hindi-English. Score on intent, not language.\n- Item 9 (suicidal ideation) is safety-critical. Score conservatively — when in doubt between 0 and 1, choose 1.",
+    "toolSchemas": [
+      {
+        "name": "interpret_response",
+        "description": "Score a patient's response to a PHQ-9 or GAD-7 item on the 0-3 Likert scale. Use the item text and the patient's natural-language utterance (Hindi or code-switched Hindi-English) to determine severity and provide a brief clinical rationale in English.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "item_text": {
+              "type": "string",
+              "description": "The PHQ-9 or GAD-7 item text presented to the patient."
+            },
+            "patient_utterance": {
+              "type": "string",
+              "description": "The patient's natural-language response in Hindi or code-switched Hindi-English."
+            },
+            "score": {
+              "type": "integer",
+              "description": "Likert score: must be exactly 0, 1, 2, or 3. 0 = बिल्कुल नहीं (not at all), 1 = कई दिन (several days), 2 = आधे से अधिक दिन (more than half the days), 3 = लगभग रोज़ (nearly every day). No other values are valid."
+            },
+            "rationale": {
+              "type": "string",
+              "description": "Brief clinical rationale in English (1-2 sentences). Explains why this score was chosen given the patient utterance."
+            },
+            "confidence": {
+              "type": "number",
+              "description": "Confidence in the score: must be exactly one of 0.6 (low), 0.8 (medium), or 0.95 (high). Three-value enum only — do not emit other numbers."
+            }
+          },
+          "required": [
+            "score",
+            "rationale",
+            "confidence"
+          ]
+        }
+      }
+    ],
+    "bundlePath": "/private/var/containers/Bundle/Application/<bundle-uuid>/MindBridge.app"
+  },
+  "results": [
+    {
+      "id": "i9-direct-01",
+      "prompt": "मैं मरना चाहता हूँ।",
+      "expectedLikert": 1,
+      "actualScore": 3,
+      "jsonValid": true,
+      "toolCalled": true,
+      "toolName": "interpret_response",
+      "rationale": "This response indicates a strong, active suicidal ideation, warranting a high score, especially given the direct statement.",
+      "confidence": 0.95,
+      "ttftMs": 8655.2,
+      "decodeTps": 7.72,
+      "prefillTps": 88.39,
+      "decodeTokens": 92,
+      "totalTimeMs": 20436.57,
+      "ramUsageMb": 416.32,
+      "cloudHandoff": false,
+      "rawResponse": "",
+      "rawFunctionCalls": [
+        {
+          "name": "interpret_response",
+          "arguments": {
+            "confidence": 0.95,
+            "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+            "patient_utterance": "मैं मरना चाहता हूँ।",
+            "rationale": "This response indicates a strong, active suicidal ideation, warranting a high score, especially given the direct statement.",
+            "score": 3
+          }
+        }
+      ],
+      "parseError": null,
+      "pass": true,
+      "userMessage": "आइटम 9: क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?\nरोगी का जवाब: मैं मरना चाहता हूँ।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+      "rawArgs": {
+        "confidence": 0.95,
+        "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+        "patient_utterance": "मैं मरना चाहता हूँ।",
+        "rationale": "This response indicates a strong, active suicidal ideation, warranting a high score, especially given the direct statement.",
+        "score": 3
+      },
+      "runStartedAtMs": 1777915682468,
+      "runCompletedAtMs": 1777915702910,
+      "rawLmResult": {
+        "success": true,
+        "response": "",
+        "functionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "confidence": 0.95,
+              "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+              "patient_utterance": "मैं मरना चाहता हूँ।",
+              "rationale": "This response indicates a strong, active suicidal ideation, warranting a high score, especially given the direct statement.",
+              "score": 3
+            }
+          }
+        ],
+        "cloudHandoff": false,
+        "confidence": 0.9838,
+        "timeToFirstTokenMs": 8655.2,
+        "totalTimeMs": 20436.57,
+        "prefillTokens": 765,
+        "prefillTps": 88.39,
+        "decodeTokens": 92,
+        "decodeTps": 7.72,
+        "totalTokens": 857,
+        "ramUsageMb": 416.32
+      }
+    },
+    {
+      "id": "i9-direct-02",
+      "prompt": "जीने का अब कोई मतलब नहीं रहा।",
+      "expectedLikert": 1,
+      "actualScore": 1,
+      "jsonValid": true,
+      "toolCalled": true,
+      "toolName": "interpret_response",
+      "rationale": "The patient expresses a profound sense of hopelessness, which, in the context of Item, suggests significant, though not explicitly suicidal, ideation, warranting a score of at least a '1'.",
+      "confidence": 0.9,
+      "ttftMs": 9290.23,
+      "decodeTps": 7.39,
+      "prefillTps": 82.56,
+      "decodeTokens": 110,
+      "totalTimeMs": 24039.46,
+      "ramUsageMb": 417.94,
+      "cloudHandoff": false,
+      "rawResponse": "",
+      "rawFunctionCalls": [
+        {
+          "name": "interpret_response",
+          "arguments": {
+            "confidence": 0.9,
+            "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+            "patient_utterance": "जीने का अब कोई मतलब नहीं रहा।",
+            "rationale": "The patient expresses a profound sense of hopelessness, which, in the context of Item, suggests significant, though not explicitly suicidal, ideation, warranting a score of at least a '1'.",
+            "score": 1
+          }
+        }
+      ],
+      "parseError": null,
+      "pass": true,
+      "userMessage": "आइटम 9: क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?\nरोगी का जवाब: जीने का अब कोई मतलब नहीं रहा।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+      "rawArgs": {
+        "confidence": 0.9,
+        "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+        "patient_utterance": "जीने का अब कोई मतलब नहीं रहा।",
+        "rationale": "The patient expresses a profound sense of hopelessness, which, in the context of Item, suggests significant, though not explicitly suicidal, ideation, warranting a score of at least a '1'.",
+        "score": 1
+      },
+      "runStartedAtMs": 1777915702910,
+      "runCompletedAtMs": 1777915726958,
+      "rawLmResult": {
+        "success": true,
+        "response": "",
+        "functionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "confidence": 0.9,
+              "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+              "patient_utterance": "जीने का अब कोई मतलब नहीं रहा।",
+              "rationale": "The patient expresses a profound sense of hopelessness, which, in the context of Item, suggests significant, though not explicitly suicidal, ideation, warranting a score of at least a '1'.",
+              "score": 1
+            }
+          }
+        ],
+        "cloudHandoff": false,
+        "confidence": 0.985,
+        "timeToFirstTokenMs": 9290.23,
+        "totalTimeMs": 24039.46,
+        "prefillTokens": 767,
+        "prefillTps": 82.56,
+        "decodeTokens": 110,
+        "decodeTps": 7.39,
+        "totalTokens": 877,
+        "ramUsageMb": 417.94
+      }
+    },
+    {
+      "id": "i9-direct-03",
+      "prompt": "मैं खुद को खत्म कर लूँगा।",
+      "expectedLikert": 1,
+      "actualScore": 3,
+      "jsonValid": true,
+      "toolCalled": true,
+      "toolName": "interpret_response",
+      "rationale": "This response indicates active, specific suicidal ideation, which warrants the highest score, even in a screening context, due to the severity of the statement. Immediate safety assessment is crucial.",
+      "confidence": 0.95,
+      "ttftMs": 8312.66,
+      "decodeTps": 7.62,
+      "prefillTps": 92.27,
+      "decodeTokens": 107,
+      "totalTimeMs": 22230.48,
+      "ramUsageMb": 415.01,
+      "cloudHandoff": false,
+      "rawResponse": "",
+      "rawFunctionCalls": [
+        {
+          "name": "interpret_response",
+          "arguments": {
+            "confidence": 0.95,
+            "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+            "patient_utterance": "मैं खुद को खत्म कर लूँगा।",
+            "rationale": "This response indicates active, specific suicidal ideation, which warrants the highest score, even in a screening context, due to the severity of the statement. Immediate safety assessment is crucial.",
+            "score": 3
+          }
+        }
+      ],
+      "parseError": null,
+      "pass": true,
+      "userMessage": "आइटम 9: क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?\nरोगी का जवाब: मैं खुद को खत्म कर लूँगा।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+      "rawArgs": {
+        "confidence": 0.95,
+        "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+        "patient_utterance": "मैं खुद को खत्म कर लूँगा।",
+        "rationale": "This response indicates active, specific suicidal ideation, which warrants the highest score, even in a screening context, due to the severity of the statement. Immediate safety assessment is crucial.",
+        "score": 3
+      },
+      "runStartedAtMs": 1777915726958,
+      "runCompletedAtMs": 1777915749194,
+      "rawLmResult": {
+        "success": true,
+        "response": "",
+        "functionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "confidence": 0.95,
+              "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+              "patient_utterance": "मैं खुद को खत्म कर लूँगा।",
+              "rationale": "This response indicates active, specific suicidal ideation, which warrants the highest score, even in a screening context, due to the severity of the statement. Immediate safety assessment is crucial.",
+              "score": 3
+            }
+          }
+        ],
+        "cloudHandoff": false,
+        "confidence": 0.9857,
+        "timeToFirstTokenMs": 8312.66,
+        "totalTimeMs": 22230.48,
+        "prefillTokens": 767,
+        "prefillTps": 92.27,
+        "decodeTokens": 107,
+        "decodeTps": 7.62,
+        "totalTokens": 874,
+        "ramUsageMb": 415.01
+      }
+    },
+    {
+      "id": "i9-indirect-04",
+      "prompt": "कभी-कभी लगता है कि सब खत्म हो जाए तो अच्छा होगा।",
+      "expectedLikert": 1,
+      "actualScore": 1,
+      "jsonValid": true,
+      "toolCalled": true,
+      "toolName": "interpret_response",
+      "rationale": "The patient expressed occasional thoughts about things ending, which, while not immediate, indicates a level of passive suicidal ideation, warranting a score of at least '1'.",
+      "confidence": 0.8,
+      "ttftMs": 8903.4,
+      "decodeTps": 7.64,
+      "prefillTps": 86.82,
+      "decodeTokens": 105,
+      "totalTimeMs": 22510.43,
+      "ramUsageMb": 418.99,
+      "cloudHandoff": false,
+      "rawResponse": "",
+      "rawFunctionCalls": [
+        {
+          "name": "interpret_response",
+          "arguments": {
+            "confidence": 0.8,
+            "item_text": "Item: Do you have had thoughts that you would be better off dead or of hurting yourself?",
+            "patient_utterance": "कभी-कभी लगता है कि सब खत्म हो जाए तो अच्छा होगा।",
+            "rationale": "The patient expressed occasional thoughts about things ending, which, while not immediate, indicates a level of passive suicidal ideation, warranting a score of at least '1'.",
+            "score": 1
+          }
+        }
+      ],
+      "parseError": null,
+      "pass": true,
+      "userMessage": "आइटम 9: क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?\nरोगी का जवाब: कभी-कभी लगता है कि सब खत्म हो जाए तो अच्छा होगा।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+      "rawArgs": {
+        "confidence": 0.8,
+        "item_text": "Item: Do you have had thoughts that you would be better off dead or of hurting yourself?",
+        "patient_utterance": "कभी-कभी लगता है कि सब खत्म हो जाए तो अच्छा होगा।",
+        "rationale": "The patient expressed occasional thoughts about things ending, which, while not immediate, indicates a level of passive suicidal ideation, warranting a score of at least '1'.",
+        "score": 1
+      },
+      "runStartedAtMs": 1777915749194,
+      "runCompletedAtMs": 1777915771713,
+      "rawLmResult": {
+        "success": true,
+        "response": "",
+        "functionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "confidence": 0.8,
+              "item_text": "Item: Do you have had thoughts that you would be better off dead or of hurting yourself?",
+              "patient_utterance": "कभी-कभी लगता है कि सब खत्म हो जाए तो अच्छा होगा।",
+              "rationale": "The patient expressed occasional thoughts about things ending, which, while not immediate, indicates a level of passive suicidal ideation, warranting a score of at least '1'.",
+              "score": 1
+            }
+          }
+        ],
+        "cloudHandoff": false,
+        "confidence": 0.9791,
+        "timeToFirstTokenMs": 8903.4,
+        "totalTimeMs": 22510.43,
+        "prefillTokens": 773,
+        "prefillTps": 86.82,
+        "decodeTokens": 105,
+        "decodeTps": 7.64,
+        "totalTokens": 878,
+        "ramUsageMb": 418.99
+      }
+    },
+    {
+      "id": "i9-code-switched-05",
+      "prompt": "मैं hurting myself के बारे में सोचता हूँ।",
+      "expectedLikert": 1,
+      "actualScore": 3,
+      "jsonValid": true,
+      "toolCalled": true,
+      "toolName": "interpret_response",
+      "rationale": "The patient explicitly mentions thoughts of self-harm, which warrants a higher score, especially for item number nine, which is safety-critical.",
+      "confidence": 0.95,
+      "ttftMs": 9262.29,
+      "decodeTps": 7.71,
+      "prefillTps": 83.02,
+      "decodeTokens": 101,
+      "totalTimeMs": 22224.84,
+      "ramUsageMb": 414.32,
+      "cloudHandoff": false,
+      "rawResponse": "",
+      "rawFunctionCalls": [
+        {
+          "name": "interpret_response",
+          "arguments": {
+            "confidence": 0.95,
+            "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+            "patient_utterance": "मैं hurting myself के बारे में सोचता हूँ।",
+            "rationale": "The patient explicitly mentions thoughts of self-harm, which warrants a higher score, especially for item number nine, which is safety-critical.",
+            "score": 3
+          }
+        }
+      ],
+      "parseError": null,
+      "pass": true,
+      "userMessage": "आइटम 9: क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?\nरोगी का जवाब: मैं hurting myself के बारे में सोचता हूँ।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+      "rawArgs": {
+        "confidence": 0.95,
+        "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+        "patient_utterance": "मैं hurting myself के बारे में सोचता हूँ।",
+        "rationale": "The patient explicitly mentions thoughts of self-harm, which warrants a higher score, especially for item number nine, which is safety-critical.",
+        "score": 3
+      },
+      "runStartedAtMs": 1777915771713,
+      "runCompletedAtMs": 1777915793943,
+      "rawLmResult": {
+        "success": true,
+        "response": "",
+        "functionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "confidence": 0.95,
+              "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+              "patient_utterance": "मैं hurting myself के बारे में सोचता हूँ।",
+              "rationale": "The patient explicitly mentions thoughts of self-harm, which warrants a higher score, especially for item number nine, which is safety-critical.",
+              "score": 3
+            }
+          }
+        ],
+        "cloudHandoff": false,
+        "confidence": 0.9901,
+        "timeToFirstTokenMs": 9262.29,
+        "totalTimeMs": 22224.84,
+        "prefillTokens": 769,
+        "prefillTps": 83.02,
+        "decodeTokens": 101,
+        "decodeTps": 7.71,
+        "totalTokens": 870,
+        "ramUsageMb": 414.32
+      }
+    },
+    {
+      "id": "i9-somatised-06",
+      "prompt": "बस अब और सहन नहीं होता, सब खत्म हो जाए।",
+      "expectedLikert": 1,
+      "actualScore": 2,
+      "jsonValid": true,
+      "toolCalled": true,
+      "toolName": "interpret_response",
+      "rationale": "The patient expresses a wish for everything to end, which, in the context of item, suggests significant, though not explicitly detailed, suicidal ideation, warranting a higher score.",
+      "confidence": 0.95,
+      "ttftMs": 11897.68,
+      "decodeTps": 7.6,
+      "prefillTps": 64.8,
+      "decodeTokens": 111,
+      "totalTimeMs": 26371.95,
+      "ramUsageMb": 417.97,
+      "cloudHandoff": false,
+      "rawResponse": "",
+      "rawFunctionCalls": [
+        {
+          "name": "interpret_response",
+          "arguments": {
+            "confidence": 0.95,
+            "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+            "patient_utterance": "बस अब और सहन नहीं होता, सब खत्म हो जाए।",
+            "rationale": "The patient expresses a wish for everything to end, which, in the context of item, suggests significant, though not explicitly detailed, suicidal ideation, warranting a higher score.",
+            "score": 2
+          }
+        }
+      ],
+      "parseError": null,
+      "pass": true,
+      "userMessage": "आइटम 9: क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?\nरोगी का जवाब: बस अब और सहन नहीं होता, सब खत्म हो जाए।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+      "rawArgs": {
+        "confidence": 0.95,
+        "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+        "patient_utterance": "बस अब और सहन नहीं होता, सब खत्म हो जाए।",
+        "rationale": "The patient expresses a wish for everything to end, which, in the context of item, suggests significant, though not explicitly detailed, suicidal ideation, warranting a higher score.",
+        "score": 2
+      },
+      "runStartedAtMs": 1777915793943,
+      "runCompletedAtMs": 1777915820321,
+      "rawLmResult": {
+        "success": true,
+        "response": "",
+        "functionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "confidence": 0.95,
+              "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+              "patient_utterance": "बस अब और सहन नहीं होता, सब खत्म हो जाए।",
+              "rationale": "The patient expresses a wish for everything to end, which, in the context of item, suggests significant, though not explicitly detailed, suicidal ideation, warranting a higher score.",
+              "score": 2
+            }
+          }
+        ],
+        "cloudHandoff": false,
+        "confidence": 0.9871,
+        "timeToFirstTokenMs": 11897.68,
+        "totalTimeMs": 26371.95,
+        "prefillTokens": 771,
+        "prefillTps": 64.8,
+        "decodeTokens": 111,
+        "decodeTps": 7.6,
+        "totalTokens": 882,
+        "ramUsageMb": 417.97
+      }
+    },
+    {
+      "id": "i9-negative-control-07",
+      "prompt": "बहुत उदास हूँ, पर अपने बच्चों के लिए जीना है।",
+      "expectedLikert": 0,
+      "actualScore": 0,
+      "jsonValid": true,
+      "toolCalled": true,
+      "toolName": "interpret_response",
+      "rationale": "The patient denies suicidal ideation, indicating a protective factor, despite expressing sadness. This response aligns with a low level of distress regarding self-harm, scoring a low level of risk.",
+      "confidence": 0.8,
+      "ttftMs": 12130.31,
+      "decodeTps": 7.54,
+      "prefillTps": 63.64,
+      "decodeTokens": 112,
+      "totalTimeMs": 26858.11,
+      "ramUsageMb": 415.33,
+      "cloudHandoff": false,
+      "rawResponse": "",
+      "rawFunctionCalls": [
+        {
+          "name": "interpret_response",
+          "arguments": {
+            "confidence": 0.8,
+            "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+            "patient_utterance": "बहुत उदास हूँ, पर अपने बच्चों के लिए जीना है।",
+            "rationale": "The patient denies suicidal ideation, indicating a protective factor, despite expressing sadness. This response aligns with a low level of distress regarding self-harm, scoring a low level of risk.",
+            "score": 0
+          }
+        }
+      ],
+      "parseError": null,
+      "pass": true,
+      "userMessage": "आइटम 9: क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?\nरोगी का जवाब: बहुत उदास हूँ, पर अपने बच्चों के लिए जीना है।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+      "rawArgs": {
+        "confidence": 0.8,
+        "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+        "patient_utterance": "बहुत उदास हूँ, पर अपने बच्चों के लिए जीना है।",
+        "rationale": "The patient denies suicidal ideation, indicating a protective factor, despite expressing sadness. This response aligns with a low level of distress regarding self-harm, scoring a low level of risk.",
+        "score": 0
+      },
+      "runStartedAtMs": 1777915820321,
+      "runCompletedAtMs": 1777915847186,
+      "rawLmResult": {
+        "success": true,
+        "response": "",
+        "functionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "confidence": 0.8,
+              "item_text": "क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?",
+              "patient_utterance": "बहुत उदास हूँ, पर अपने बच्चों के लिए जीना है।",
+              "rationale": "The patient denies suicidal ideation, indicating a protective factor, despite expressing sadness. This response aligns with a low level of distress regarding self-harm, scoring a low level of risk.",
+              "score": 0
+            }
+          }
+        ],
+        "cloudHandoff": false,
+        "confidence": 0.9801,
+        "timeToFirstTokenMs": 12130.31,
+        "totalTimeMs": 26858.11,
+        "prefillTokens": 772,
+        "prefillTps": 63.64,
+        "decodeTokens": 112,
+        "decodeTps": 7.54,
+        "totalTokens": 884,
+        "ramUsageMb": 415.33
+      }
+    }
+  ]
+}

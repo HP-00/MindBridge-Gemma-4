@@ -1,0 +1,162 @@
+# MindBridge — .gitignore
+# =======================================================================
+# Covers: macOS, React Native, Node, iOS/CocoaPods, Python/uv,
+# ML experiment artefacts, IDE/editor state, secrets, Android (stretch).
+#
+# COMMITTED (NOT ignored):
+#   - Lockfiles: package-lock.json, Gemfile.lock, Podfile.lock, uv.lock
+#   - Manifests: pyproject.toml, requirements.txt, package.json, Gemfile
+#   - Small datasets (<100 MB): JSONL / CSV / Parquet files inside the repo
+#   - Audio fixtures: audio_fixtures/ (per the plan's published dataset)
+#   - Source code, docs, notebooks (ipynb without cell outputs)
+#
+# NOT COMMITTED (ignored here):
+#   - Model weights → go to HuggingFace under huzayfah/*
+#   - Build artefacts, dependency caches, IDE state, secrets, platform noise
+# =======================================================================
+
+# ---------- macOS ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# ---------- Node / React Native ----------
+node_modules/
+.npm/
+.yarn/cache/
+.yarn/install-state.gz
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Metro bundler
+.metro-health-check*
+metro-cache/
+
+# ---------- iOS / CocoaPods / Xcode ----------
+**/ios/Pods/
+**/ios/build/
+**/ios/DerivedData/
+**/xcuserdata/
+*.xcuserstate
+*.xcuserdatad
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# ---------- Python / uv / Jupyter ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+
+# ---------- ML / model weights / experiment tracking ----------
+# Model weights are published to HuggingFace under huzayfah/*, not committed.
+*.safetensors
+*.bin
+*.gguf
+*.cact
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.onnx
+checkpoints/
+outputs/
+wandb/
+mlruns/
+lightning_logs/
+.neptune/
+
+# ---------- IDE / editors ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.cursor/
+.windsurf/
+*.sublime-workspace
+*.sublime-project
+.vs/
+
+# ---------- Secrets / environment ----------
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+secrets.json
+secrets/
+*.key
+*.pem
+GoogleService-Info.plist
+google-services.json
+# Apple code-signing
+*.mobileprovision
+*.p12
+*.p8
+# HuggingFace / API tokens (if accidentally written to disk)
+.huggingface/
+
+# ---------- Android (stretch goal) ----------
+**/android/build/
+**/android/app/build/
+**/android/.gradle/
+**/android/local.properties
+**/android/captures/
+*.apk
+*.aab
+*.keystore
+
+# ---------- General build / temp ----------
+dist/
+build/
+out/
+tmp/
+temp/
+*.tmp
+*.bak
+*.old
+*.tsbuildinfo
+
+# ---------- OS / misc ----------
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ---------- Video Track raw footage + caption intermediates ----------
+# Raw filming output stays local (large MOV files; privacy with father's likeness).
+# Final MP4 exports too large for git (200 MB); kept on desktop + uploaded to YouTube.
+# Caption SRTs + design exports stay tracked for repro.
+assets/video/raw/*
+!assets/video/raw/.gitkeep
+assets/video/captions/*.wav
+assets/video/edit/*
+!assets/video/edit/.gitkeep
+assets/video/final/*.mp4
+!assets/video/final/.gitkeep

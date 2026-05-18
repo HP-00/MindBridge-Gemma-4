@@ -1,0 +1,102 @@
+{
+  "generatedAtIso": "2026-05-11T19:18:43.247Z",
+  "voice": {
+    "name": "hi-IN-Chirp3-HD-Achernar",
+    "tier": "Chirp3-HD",
+    "naturalSampleRateHertz": 24000
+  },
+  "audioFormat": {
+    "encoding": "LINEAR16",
+    "sampleRateHz": 16000,
+    "numChannels": 1,
+    "bitsPerSample": 16
+  },
+  "speakingRate": 0.95,
+  "items": [
+    {
+      "filename": "phq9-i00-anhedonia.wav",
+      "bytes": 168920,
+      "durationSecondsEstimate": 5.28
+    },
+    {
+      "filename": "phq9-i01-down.wav",
+      "bytes": 113240,
+      "durationSecondsEstimate": 3.54
+    },
+    {
+      "filename": "phq9-i02-sleep.wav",
+      "bytes": 159320,
+      "durationSecondsEstimate": 4.98
+    },
+    {
+      "filename": "phq9-i03-fatigue.wav",
+      "bytes": 155480,
+      "durationSecondsEstimate": 4.86
+    },
+    {
+      "filename": "phq9-i04-appetite.wav",
+      "bytes": 138200,
+      "durationSecondsEstimate": 4.32
+    },
+    {
+      "filename": "phq9-i05-worthlessness.wav",
+      "bytes": 161240,
+      "durationSecondsEstimate": 5.04
+    },
+    {
+      "filename": "phq9-i06-concentration.wav",
+      "bytes": 107480,
+      "durationSecondsEstimate": 3.36
+    },
+    {
+      "filename": "phq9-i07-psychomotor.wav",
+      "bytes": 103640,
+      "durationSecondsEstimate": 3.24
+    },
+    {
+      "filename": "phq9-i08-self-harm.wav",
+      "bytes": 119000,
+      "durationSecondsEstimate": 3.72
+    },
+    {
+      "filename": "gad7-i00-nervous.wav",
+      "bytes": 101720,
+      "durationSecondsEstimate": 3.18
+    },
+    {
+      "filename": "gad7-i01-worry-control.wav",
+      "bytes": 90200,
+      "durationSecondsEstimate": 2.82
+    },
+    {
+      "filename": "gad7-i02-worry-different.wav",
+      "bytes": 103640,
+      "durationSecondsEstimate": 3.24
+    },
+    {
+      "filename": "gad7-i03-relax.wav",
+      "bytes": 109400,
+      "durationSecondsEstimate": 3.42
+    },
+    {
+      "filename": "gad7-i04-restless.wav",
+      "bytes": 111320,
+      "durationSecondsEstimate": 3.48
+    },
+    {
+      "filename": "gad7-i05-annoyed.wav",
+      "bytes": 109400,
+      "durationSecondsEstimate": 3.42
+    },
+    {
+      "filename": "gad7-i06-afraid.wav",
+      "bytes": 94040,
+      "durationSecondsEstimate": 2.94
+    }
+  ],
+  "totals": {
+    "bytes": 1946240,
+    "bytesMb": 1.86,
+    "durationSecondsEstimate": 60.8
+  }
+}

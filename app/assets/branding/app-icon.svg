@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MindBridge / मनसेतु — app icon source-of-truth.
+
+  Solid teal disc on warm off-white. Colors derived from
+  app/theme.ts (colors.surface.bg + colors.primary.base) which
+  are themselves ported from
+  the project design system tokens.
+
+  Canvas: 1024×1024 (iOS 17+ single-source AppIcon).
+  Disc:   cx=512, cy=512, r=308 (~60% diameter — well inside
+          iOS home-screen superellipse mask).
+  No alpha — App Store rejects icons with transparency.
+
+  Regenerate Icon-1024.png from this with
+  `npm run generate-app-icon` (script reads constants here
+  by hand, not via SVG parsing — keep them in sync).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#f7f3ec"/>
+  <circle cx="512" cy="512" r="308" fill="#0f4c5c"/>
+</svg>

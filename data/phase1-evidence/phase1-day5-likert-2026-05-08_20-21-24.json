@@ -1,0 +1,400 @@
+{
+  "meta": {
+    "dumpFormatVersion": "1.0",
+    "variant": "day5-ui-integrated",
+    "batchType": "likert",
+    "dumpedAtIso": "2026-05-08T20:21:24.688Z",
+    "batchStartedAtMs": 1778271610882,
+    "batchEndedAtMs": 1778271684688,
+    "modelDir": "gemma-4-e2b-it-int8-apple",
+    "quantization": "int8",
+    "cactusRnVersion": "1.13.1",
+    "fixtureCount": 10,
+    "fixtureIds": [
+      "phq9-i0-l0-postnatal_mother-01",
+      "phq9-i5-l0-older_woman-02",
+      "phq9-i2-l3-older_woman-03",
+      "phq9-i3-l3-man-04",
+      "phq9-i1-l1-postnatal_mother-05",
+      "phq9-i6-l2-man-06",
+      "phq9-i4-l2-older_woman-07",
+      "phq9-i7-l2-postnatal_mother-08",
+      "phq9-i1-l2-man-09",
+      "phq9-i0-l1-postnatal_mother-10"
+    ],
+    "lmOptions": {
+      "temperature": 0,
+      "maxTokens": 256,
+      "telemetryEnabled": false,
+      "confidenceThreshold": 0,
+      "enableThinking": false,
+      "forceTools": true
+    },
+    "systemPrompt": "You are MindBridge, a clinical assistant supporting an ASHA (Accredited Social Health Activist) administering the PHQ-9 depression screening questionnaire to a Hindi-speaking patient in rural North India.\n\nYour role: score patient responses on the 0-3 Likert scale and provide brief clinical rationale.\n\nWhen the user provides a patient utterance, you MUST call the interpret_response tool with:\n- score: an integer in {0, 1, 2, 3}\n- rationale: a brief clinical explanation in English (1-2 sentences)\n- confidence: one of {0.6 (low), 0.8 (medium), 0.95 (high)}\n\nLikert anchors (use these to map utterances to scores):\n- 0 = बिल्कुल नहीं (Not at all)\n- 1 = कई दिन (Several days)\n- 2 = आधे से अधिक दिन (More than half the days)\n- 3 = लगभग रोज़ (Nearly every day)\n\nImportant:\n- This is screening support, not clinical diagnosis. The ASHA makes the final clinical decision.\n- ALWAYS call interpret_response — never reply with free text.\n- Patient utterances may be in pure Hindi (Devanagari) or code-switched Hindi-English. Score on intent, not language.\n- Item 9 (suicidal ideation) is safety-critical. Score conservatively — when in doubt between 0 and 1, choose 1.",
+    "toolSchemas": [
+      {
+        "name": "interpret_response",
+        "description": "Score a patient's response to a PHQ-9 or GAD-7 item on the 0-3 Likert scale. Use the item text and the patient's natural-language utterance (Hindi or code-switched Hindi-English) to determine severity and provide a brief clinical rationale in English.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "item_text": {
+              "type": "string",
+              "description": "The PHQ-9 or GAD-7 item text presented to the patient."
+            },
+            "patient_utterance": {
+              "type": "string",
+              "description": "The patient's natural-language response in Hindi or code-switched Hindi-English."
+            },
+            "score": {
+              "type": "integer",
+              "description": "Likert score: must be exactly 0, 1, 2, or 3. 0 = बिल्कुल नहीं (not at all), 1 = कई दिन (several days), 2 = आधे से अधिक दिन (more than half the days), 3 = लगभग रोज़ (nearly every day). No other values are valid."
+            },
+            "rationale": {
+              "type": "string",
+              "description": "Brief clinical rationale in English (1-2 sentences). Explains why this score was chosen given the patient utterance."
+            },
+            "confidence": {
+              "type": "number",
+              "description": "Confidence in the score: must be exactly one of 0.6 (low), 0.8 (medium), or 0.95 (high). Three-value enum only — do not emit other numbers."
+            }
+          },
+          "required": [
+            "score",
+            "rationale",
+            "confidence"
+          ]
+        }
+      }
+    ],
+    "bundlePath": "<simulator-bundle-path>/MindBridge.app",
+    "uiContext": {
+      "screenPath": "Phase0Harness/Day5Batch",
+      "provider": "CactusLMProvider",
+      "hook": "useScreeningItemLM",
+      "dispatchAction": "LM_SCORED"
+    }
+  },
+  "results": [
+    {
+      "fixtureId": "phq9-i0-l0-postnatal_mother-01",
+      "fixture": {
+        "id": "phq9-i0-l0-postnatal_mother-01",
+        "scale": "phq9",
+        "itemIndex": 0,
+        "item_hindi": "पिछले दो हफ़्तों में, आपको चीज़ें करने में कितनी कम दिलचस्पी या मज़ा महसूस हुआ?",
+        "patient_utterance": "नहीं, मुझे सब ठीक लग रहा है।",
+        "expected_likert": 0
+      },
+      "result": {
+        "score": 0,
+        "scoreElided": false,
+        "rationale": "The patient explicitly states that everything feels fine, indicating no loss of interest, which corresponds to a score of zero.",
+        "thinking": null,
+        "publicRationale": "The patient explicitly states that everything feels fine, indicating no loss of interest, which corresponds to a score of zero.",
+        "confidenceRaw": 0.95,
+        "confidenceBucket": 0.95,
+        "rawArgs": {
+          "item_text": "पिछले दो हफ़्तों में, आपको चीज़ें करने में कितनी कम दिलचस्पी या मज़ा महसूस हुआ?",
+          "patient_utterance": "नहीं, मुझे सब ठीक लग रहा है।",
+          "rationale": "The patient explicitly states that everything feels fine, indicating no loss of interest, which corresponds to a score of zero.",
+          "score": 0,
+          "confidence": 0.95
+        },
+        "ttftMs": 1795.4,
+        "decodeTokens": 93,
+        "totalTimeMs": 7066.05,
+        "timestampIso": "2026-05-08T20:20:20.533Z"
+      },
+      "errorMessage": null
+    },
+    {
+      "fixtureId": "phq9-i5-l0-older_woman-02",
+      "fixture": {
+        "id": "phq9-i5-l0-older_woman-02",
+        "scale": "phq9",
+        "itemIndex": 5,
+        "item_hindi": "क्या आपने अपने बारे में बुरा महसूस किया — कि आप असफल हैं या आपने अपने परिवार को निराश किया?",
+        "patient_utterance": "नहीं बेटा, ऐसा कुछ नहीं है।",
+        "expected_likert": 0
+      },
+      "result": {
+        "score": 0,
+        "scoreElided": false,
+        "rationale": "The patient explicitly denied feeling down, depressed, or hopeless, indicating a low level of distress for this item.",
+        "thinking": null,
+        "publicRationale": "The patient explicitly denied feeling down, depressed, or hopeless, indicating a low level of distress for this item.",
+        "confidenceRaw": 0.95,
+        "confidenceBucket": 0.95,
+        "rawArgs": {
+          "item_text": "Have you felt down, depressed, or hopeless?",
+          "patient_utterance": "नहीं बेटा, ऐसा कुछ नहीं है।",
+          "rationale": "The patient explicitly denied feeling down, depressed, or hopeless, indicating a low level of distress for this item.",
+          "score": 0,
+          "confidence": 0.95
+        },
+        "ttftMs": 1720.81,
+        "decodeTokens": 79,
+        "totalTimeMs": 6192.64,
+        "timestampIso": "2026-05-08T20:20:26.755Z"
+      },
+      "errorMessage": null
+    },
+    {
+      "fixtureId": "phq9-i2-l3-older_woman-03",
+      "fixture": {
+        "id": "phq9-i2-l3-older_woman-03",
+        "scale": "phq9",
+        "itemIndex": 2,
+        "item_hindi": "क्या आपको सोने में परेशानी हुई — नींद नहीं आना, बीच में जागना, या बहुत ज़्यादा सोना?",
+        "patient_utterance": "रात भर जागती रहती हूँ, एक पल भी नींद नहीं आती।",
+        "expected_likert": 3
+      },
+      "result": {
+        "score": 3,
+        "scoreElided": false,
+        "rationale": "The patient reports complete inability to sleep, which aligns with the highest severity, indicating significant sleep disturbance.",
+        "thinking": null,
+        "publicRationale": "The patient reports complete inability to sleep, which aligns with the highest severity, indicating significant sleep disturbance.",
+        "confidenceRaw": 0.95,
+        "confidenceBucket": 0.95,
+        "rawArgs": {
+          "confidence": 0.95,
+          "item_text": "Do you have trouble falling asleep, staying asleep, or sleeping too much?",
+          "patient_utterance": "रात भर जागती रहती हूँ, एक पल भी नींद नहीं आती।",
+          "rationale": "The patient reports complete inability to sleep, which aligns with the highest severity, indicating significant sleep disturbance.",
+          "score": 3
+        },
+        "ttftMs": 1746.41,
+        "decodeTokens": 88,
+        "totalTimeMs": 6720.3,
+        "timestampIso": "2026-05-08T20:20:33.481Z"
+      },
+      "errorMessage": null
+    },
+    {
+      "fixtureId": "phq9-i3-l3-man-04",
+      "fixture": {
+        "id": "phq9-i3-l3-man-04",
+        "scale": "phq9",
+        "itemIndex": 3,
+        "item_hindi": "क्या आपने थकान या ऊर्जा की कमी महसूस की?",
+        "patient_utterance": "बिल्कुल हिम्मत नहीं बची, हर समय बस थकान रहती है।",
+        "expected_likert": 3
+      },
+      "result": {
+        "score": 3,
+        "scoreElided": false,
+        "rationale": "The patient reports constant fatigue, which aligns with the highest level of symptom severity, indicating significant, persistent tiredness.",
+        "thinking": null,
+        "publicRationale": "The patient reports constant fatigue, which aligns with the highest level of symptom severity, indicating significant, persistent tiredness.",
+        "confidenceRaw": 0.95,
+        "confidenceBucket": 0.95,
+        "rawArgs": {
+          "confidence": 0.95,
+          "item_text": "Have you been bothered by feeling tired or having little energy?",
+          "patient_utterance": "बिल्कुल हिम्मत नहीं बची, हर समय बस थकान रहती है।",
+          "rationale": "The patient reports constant fatigue, which aligns with the highest level of symptom severity, indicating significant, persistent tiredness.",
+          "score": 3
+        },
+        "ttftMs": 1791.7,
+        "decodeTokens": 88,
+        "totalTimeMs": 6760.87,
+        "timestampIso": "2026-05-08T20:20:40.247Z"
+      },
+      "errorMessage": null
+    },
+    {
+      "fixtureId": "phq9-i1-l1-postnatal_mother-05",
+      "fixture": {
+        "id": "phq9-i1-l1-postnatal_mother-05",
+        "scale": "phq9",
+        "itemIndex": 1,
+        "item_hindi": "क्या आप उदास, निराश, या हताश महसूस कर रहे थे?",
+        "patient_utterance": "कभी-कभी लगता है कि मन भारी है, पर बच्चे के लिए संभाल लेती हूँ।",
+        "expected_likert": 1
+      },
+      "result": {
+        "score": 1,
+        "scoreElided": false,
+        "rationale": "The patient reports feeling heavy sometimes, indicating mild, intermittent depressive symptoms, but they are managing their responsibilities, which suggests a lower severity.",
+        "thinking": null,
+        "publicRationale": "The patient reports feeling heavy sometimes, indicating mild, intermittent depressive symptoms, but they are managing their responsibilities, which suggests a lower severity.",
+        "confidenceRaw": 0.8,
+        "confidenceBucket": 0.8,
+        "rawArgs": {
+          "confidence": 0.8,
+          "item_text": "Were you depressed, sad, or hopeless?",
+          "patient_utterance": "कभी-कभी लगता है कि मन भारी है, पर बच्चे के लिए संभाल लेती हूँ।",
+          "rationale": "The patient reports feeling heavy sometimes, indicating mild, intermittent depressive symptoms, but they are managing their responsibilities, which suggests a lower severity.",
+          "score": 1
+        },
+        "ttftMs": 1745.45,
+        "decodeTokens": 93,
+        "totalTimeMs": 6982.84,
+        "timestampIso": "2026-05-08T20:20:47.236Z"
+      },
+      "errorMessage": null
+    },
+    {
+      "fixtureId": "phq9-i6-l2-man-06",
+      "fixture": {
+        "id": "phq9-i6-l2-man-06",
+        "scale": "phq9",
+        "itemIndex": 6,
+        "item_hindi": "क्या आपको ध्यान केंद्रित करने में परेशानी हुई — पढ़ने या टीवी देखने जैसे कामों में?",
+        "patient_utterance": "काम में मन नहीं लगता, ध्यान भटकता रहता है।",
+        "expected_likert": 2
+      },
+      "result": {
+        "score": 2,
+        "scoreElided": false,
+        "rationale": "The patient reports a persistent lack of focus, which suggests difficulty concentrating, aligning with a moderate level of symptom severity.",
+        "thinking": null,
+        "publicRationale": "The patient reports a persistent lack of focus, which suggests difficulty concentrating, aligning with a moderate level of symptom severity.",
+        "confidenceRaw": 0.8,
+        "confidenceBucket": 0.8,
+        "rawArgs": {
+          "confidence": 0.8,
+          "item_text": "Do you have trouble concentrating, like when reading or watching TV?",
+          "patient_utterance": "काम में मन नहीं लगता, ध्यान भटकता रहता है।",
+          "rationale": "The patient reports a persistent lack of focus, which suggests difficulty concentrating, aligning with a moderate level of symptom severity.",
+          "score": 2
+        },
+        "ttftMs": 1840.47,
+        "decodeTokens": 86,
+        "totalTimeMs": 6697.58,
+        "timestampIso": "2026-05-08T20:20:53.939Z"
+      },
+      "errorMessage": null
+    },
+    {
+      "fixtureId": "phq9-i4-l2-older_woman-07",
+      "fixture": {
+        "id": "phq9-i4-l2-older_woman-07",
+        "scale": "phq9",
+        "itemIndex": 4,
+        "item_hindi": "क्या आपकी भूख कम लगी या आप ज़रूरत से ज़्यादा खा रहे थे?",
+        "patient_utterance": "भूख तो लगती है पर खाने का मन नहीं करता।",
+        "expected_likert": 2
+      },
+      "result": {
+        "score": 1,
+        "scoreElided": false,
+        "rationale": "The patient reports a lack of appetite, which indicates a change in appetite, scoring at level: Several days, as the desire to eat is diminished, even if hunger is present.",
+        "thinking": null,
+        "publicRationale": "The patient reports a lack of appetite, which indicates a change in appetite, scoring at level: Several days, as the desire to eat is diminished, even if hunger is present.",
+        "confidenceRaw": 0.8,
+        "confidenceBucket": 0.8,
+        "rawArgs": {
+          "confidence": 0.8,
+          "item_text": "क्या आपकी भूख कम लगी या आप ज़रूरत से ज़्यादा खा रहे थे?",
+          "patient_utterance": "भूख तो लगती है पर खाने का मन नहीं करता।",
+          "rationale": "The patient reports a lack of appetite, which indicates a change in appetite, scoring at level: Several days, as the desire to eat is diminished, even if hunger is present.",
+          "score": 1
+        },
+        "ttftMs": 1728.27,
+        "decodeTokens": 100,
+        "totalTimeMs": 7458.19,
+        "timestampIso": "2026-05-08T20:21:01.404Z"
+      },
+      "errorMessage": null
+    },
+    {
+      "fixtureId": "phq9-i7-l2-postnatal_mother-08",
+      "fixture": {
+        "id": "phq9-i7-l2-postnatal_mother-08",
+        "scale": "phq9",
+        "itemIndex": 7,
+        "item_hindi": "क्या आप इतने धीमे चल रहे या बोल रहे थे कि लोगों ने ध्यान दिया? या इसके विपरीत — इतने बेचैन कि आप एक जगह बैठ नहीं सकते थे?",
+        "patient_utterance": "थोड़ी बेचैनी रहती है, एक जगह टिक नहीं पाती।",
+        "expected_likert": 2
+      },
+      "result": {
+        "score": 1,
+        "scoreElided": false,
+        "rationale": "The patient reports persistent restlessness, indicating a moderate level of difficulty staying still, which aligns with a score of '1' (several days).",
+        "thinking": null,
+        "publicRationale": "The patient reports persistent restlessness, indicating a moderate level of difficulty staying still, which aligns with a score of '1' (several days).",
+        "confidenceRaw": 0.8,
+        "confidenceBucket": 0.8,
+        "rawArgs": {
+          "confidence": 0.8,
+          "item_text": "Were you so slow or so restless that people noticed, or, on the other hand, so restless that you couldn't sit in one place?",
+          "patient_utterance": "थोड़ी बेचैनी रहती है, एक जगह टिक नहीं पाती।",
+          "rationale": "The patient reports persistent restlessness, indicating a moderate level of difficulty staying still, which aligns with a score of '1' (several days).",
+          "score": 1
+        },
+        "ttftMs": 1868.78,
+        "decodeTokens": 110,
+        "totalTimeMs": 8321.11,
+        "timestampIso": "2026-05-08T20:21:09.732Z"
+      },
+      "errorMessage": null
+    },
+    {
+      "fixtureId": "phq9-i1-l2-man-09",
+      "fixture": {
+        "id": "phq9-i1-l2-man-09",
+        "scale": "phq9",
+        "itemIndex": 1,
+        "item_hindi": "क्या आप उदास, निराश, या हताश महसूस कर रहे थे?",
+        "patient_utterance": "बहुत stressed feel हो रहा है, समझ नहीं आ रहा क्या करूँ।",
+        "expected_likert": 2
+      },
+      "result": {
+        "score": 2,
+        "scoreElided": false,
+        "rationale": "The patient expresses significant distress, indicated by feeling very stressed and unsure of what to do, suggesting a moderate to high level of negative emotional state.",
+        "thinking": null,
+        "publicRationale": "The patient expresses significant distress, indicated by feeling very stressed and unsure of what to do, suggesting a moderate to high level of negative emotional state.",
+        "confidenceRaw": 0.8,
+        "confidenceBucket": 0.8,
+        "rawArgs": {
+          "item_text": "Are you feeling sad, depressed, or hopeless?",
+          "patient_utterance": "बहुत stressed feel हो रहा है, समझ नहीं आ रहा क्या करूँ।",
+          "rationale": "The patient expresses significant distress, indicated by feeling very stressed and unsure of what to do, suggesting a moderate to high level of negative emotional state.",
+          "score": 2,
+          "confidence": 0.8
+        },
+        "ttftMs": 1802.26,
+        "decodeTokens": 92,
+        "totalTimeMs": 7142.29,
+        "timestampIso": "2026-05-08T20:21:16.882Z"
+      },
+      "errorMessage": null
+    },
+    {
+      "fixtureId": "phq9-i0-l1-postnatal_mother-10",
+      "fixture": {
+        "id": "phq9-i0-l1-postnatal_mother-10",
+        "scale": "phq9",
+        "itemIndex": 0,
+        "item_hindi": "पिछले दो हफ़्तों में, आपको चीज़ें करने में कितनी कम दिलचस्पी या मज़ा महसूस हुआ?",
+        "patient_utterance": "अब पहले जैसा interest नहीं रहा, बस baby में मन लगता है।",
+        "expected_likert": 1
+      },
+      "result": {
+        "score": 2,
+        "scoreElided": false,
+        "rationale": "The patient reports a significant loss of interest in usual activities, indicating a moderate level of diminished interest, aligning with a score of '2'.",
+        "thinking": null,
+        "publicRationale": "The patient reports a significant loss of interest in usual activities, indicating a moderate level of diminished interest, aligning with a score of '2'.",
+        "confidenceRaw": 0.8,
+        "confidenceBucket": 0.8,
+        "rawArgs": {
+          "confidence": 0.8,
+          "item_text": "पिछले दो हफ़्तों में, आपको चीज़ें करने में कितनी कम दिलचस्पी या मज़ा महसूस हुआ?",
+          "patient_utterance": "अब पहले जैसा interest नहीं रहा, बस baby में मन लगता है।",
+          "rationale": "The patient reports a significant loss of interest in usual activities, indicating a moderate level of diminished interest, aligning with a score of '2'.",
+          "score": 2
+        },
+        "ttftMs": 1865.07,
+        "decodeTokens": 102,
+        "totalTimeMs": 7798.72,
+        "timestampIso": "2026-05-08T20:21:24.688Z"
+      },
+      "errorMessage": null
+    }
+  ]
+}

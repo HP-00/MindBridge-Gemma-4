@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+  name = "mindbridge-ft"
+  version = "0.1.0"
+  description = "MindBridge Fine-Tune Track — Hindi-first PHQ-9/GAD-7 screening, Gemma 4 E2B INT8-apple via Unsloth QLoRA"
+  requires-python = ">=3.10"
+  license = {text = "Apache-2.0"}
+
+  # Core deps — always pulled regardless of which extras are selected
+  dependencies = [
+      "numpy>=1.26,<3",
+      "pandas>=2.3,<3",                # avoid pandas 3.0.x cooldown window
+      "scikit-learn>=1.5.0,<2",        # CVE-2024-5206 cleared
+      "pydantic>=2.6,<3",
+  ]
+
+  [project.optional-dependencies]
+  # Phase B teacher expansion (google-genai streaming + Vertex fallback) + MMR seed selection.
+  # Phase D bulk review = Apple Numbers (no project dep — see data/references/review-checklist.md).
+  # HF artefact publishing (Week 5) = `huggingface-cli` ad-hoc (no project dep).
+  ft = [
+      "google-genai>=1.75,<2",
+      "google-cloud-storage>=3.10.0",  # CRITICAL: AIKIDO-2026-10425 path-traversal cleared
+      "sentence-transformers>=5.0,<6", # past cooldown, includes PR #3714 hardening
+  ]
+  # Week 3 Unsloth QLoRA training — version ranges are Unsloth-bounded
+  train = [
+      "unsloth==2026.5.2",
+      "torch>=2.10.0,<2.11",           # CRITICAL: CVE-2026-24747 cleared + Unsloth-compatible
+      "transformers==5.5.0",          # Unsloth-preferred; CVE-2026-1839 unreachable in from-scratch training
+      "peft>=0.19.1,<0.20",
+      "trl>=0.18.2,<=0.24.0",          # Unsloth-bounded
+      "accelerate==1.13.0",            # CVE-2025-14925 unreachable in single-GPU QLoRA path
+      "bitsandbytes==0.49.2",          # Apple Silicon arm64 wheels + avoids Unsloth-blocked 0.46/0.48
+]
+  # Week 3 audio encoder OIWER benchmarking on Hindi WAV fixtures
+  eval = [
+      "librosa==0.11.0",
+      "soundfile>=0.13.1",             # libsndfile 1.2.2 uniform across arches
+  ]
+  # Colab-specific extras for notebook orchestration
+  colab = [
+      "nest-asyncio==1.6.0",
+      "ipywidgets>=8.0,<9",
+  ]
+  # Local development + test runner
+  dev = [
+      "pytest>=8.0,<10",
+      "pytest-asyncio==1.3.0",
+  ]
+
+  [tool.setuptools.packages.find]
+  where = ["."]
+  include = ["tools*"]
+
+  [tool.pytest.ini_options]
+  testpaths = ["tests"]
+  asyncio_mode = "auto"

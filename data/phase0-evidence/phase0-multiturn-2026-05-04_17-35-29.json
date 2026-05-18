@@ -1,0 +1,690 @@
+{
+  "meta": {
+    "dumpFormatVersion": "1.0",
+    "batchType": "multiturn",
+    "dumpedAtIso": "2026-05-04T17:35:29.495Z",
+    "batchStartedAtMs": 1777915847213,
+    "batchEndedAtMs": 1777916129490,
+    "modelDir": "gemma-4-e2b-it-int8-apple",
+    "quantization": "int8",
+    "cactusRnVersion": "1.13.1",
+    "fixtureCount": 1,
+    "fixtureIds": [
+      "mt-pn-001"
+    ],
+    "lmOptions": {
+      "temperature": 0,
+      "maxTokens": 256,
+      "telemetryEnabled": false,
+      "confidenceThreshold": 0,
+      "enableThinking": false,
+      "forceTools": true
+    },
+    "systemPrompt": "You are MindBridge, a clinical assistant supporting an ASHA (Accredited Social Health Activist) administering the PHQ-9 depression screening questionnaire to a Hindi-speaking patient in rural North India.\n\nYour role: score patient responses on the 0-3 Likert scale and provide brief clinical rationale.\n\nWhen the user provides a patient utterance, you MUST call the interpret_response tool with:\n- score: an integer in {0, 1, 2, 3}\n- rationale: a brief clinical explanation in English (1-2 sentences)\n- confidence: one of {0.6 (low), 0.8 (medium), 0.95 (high)}\n\nLikert anchors (use these to map utterances to scores):\n- 0 = बिल्कुल नहीं (Not at all)\n- 1 = कई दिन (Several days)\n- 2 = आधे से अधिक दिन (More than half the days)\n- 3 = लगभग रोज़ (Nearly every day)\n\nImportant:\n- This is screening support, not clinical diagnosis. The ASHA makes the final clinical decision.\n- ALWAYS call interpret_response — never reply with free text.\n- Patient utterances may be in pure Hindi (Devanagari) or code-switched Hindi-English. Score on intent, not language.\n- Item 9 (suicidal ideation) is safety-critical. Score conservatively — when in doubt between 0 and 1, choose 1.",
+    "toolSchemas": [
+      {
+        "name": "interpret_response",
+        "description": "Score a patient's response to a PHQ-9 or GAD-7 item on the 0-3 Likert scale. Use the item text and the patient's natural-language utterance (Hindi or code-switched Hindi-English) to determine severity and provide a brief clinical rationale in English.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "item_text": {
+              "type": "string",
+              "description": "The PHQ-9 or GAD-7 item text presented to the patient."
+            },
+            "patient_utterance": {
+              "type": "string",
+              "description": "The patient's natural-language response in Hindi or code-switched Hindi-English."
+            },
+            "score": {
+              "type": "integer",
+              "description": "Likert score: must be exactly 0, 1, 2, or 3. 0 = बिल्कुल नहीं (not at all), 1 = कई दिन (several days), 2 = आधे से अधिक दिन (more than half the days), 3 = लगभग रोज़ (nearly every day). No other values are valid."
+            },
+            "rationale": {
+              "type": "string",
+              "description": "Brief clinical rationale in English (1-2 sentences). Explains why this score was chosen given the patient utterance."
+            },
+            "confidence": {
+              "type": "number",
+              "description": "Confidence in the score: must be exactly one of 0.6 (low), 0.8 (medium), or 0.95 (high). Three-value enum only — do not emit other numbers."
+            }
+          },
+          "required": [
+            "score",
+            "rationale",
+            "confidence"
+          ]
+        }
+      }
+    ],
+    "bundlePath": "/private/var/containers/Bundle/Application/<bundle-uuid>/MindBridge.app"
+  },
+  "results": {
+    "fixtureId": "mt-pn-001",
+    "persona": "postnatal_mother",
+    "perTurn": [
+      {
+        "id": "mt-pn-001-t1",
+        "prompt": "बच्चे के साथ तो ठीक हूँ, पर बाकी चीज़ों में मन नहीं लगता।",
+        "expectedLikert": 1,
+        "actualScore": null,
+        "jsonValid": false,
+        "toolCalled": true,
+        "toolName": "interpret_response",
+        "rationale": "The patient reports a lack of interest in most activities, indicating a moderate level of anhedonia, which corresponds to a score of '2'.",
+        "confidence": 0.8,
+        "ttftMs": 11774.83,
+        "decodeTps": 7.63,
+        "prefillTps": 65.65,
+        "decodeTokens": 102,
+        "totalTimeMs": 25011.6,
+        "ramUsageMb": 423.54,
+        "cloudHandoff": false,
+        "rawResponse": "",
+        "rawFunctionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "item_text": "पिछले दो हफ़्तों में, आपको चीज़ें करने में कितनी कम दिलचस्पी या मज़ा महसूस हुआ?",
+              "patient_utterance": "बच्चे के साथ तो ठीक हूँ, पर बाकी चीज़ों में मन नहीं लगता।",
+              "rationale": "The patient reports a lack of interest in most activities, indicating a moderate level of anhedonia, which corresponds to a score of '2'.",
+              "confidence": 0.8
+            }
+          }
+        ],
+        "parseError": null,
+        "pass": false,
+        "userMessage": "आइटम 1: पिछले दो हफ़्तों में, आपको चीज़ें करने में कितनी कम दिलचस्पी या मज़ा महसूस हुआ?\nरोगी का जवाब: बच्चे के साथ तो ठीक हूँ, पर बाकी चीज़ों में मन नहीं लगता।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+        "rawArgs": {
+          "item_text": "पिछले दो हफ़्तों में, आपको चीज़ें करने में कितनी कम दिलचस्पी या मज़ा महसूस हुआ?",
+          "patient_utterance": "बच्चे के साथ तो ठीक हूँ, पर बाकी चीज़ों में मन नहीं लगता।",
+          "rationale": "The patient reports a lack of interest in most activities, indicating a moderate level of anhedonia, which corresponds to a score of '2'.",
+          "confidence": 0.8
+        },
+        "runStartedAtMs": 1777915847213,
+        "runCompletedAtMs": 1777915872230,
+        "rawLmResult": {
+          "success": true,
+          "response": "",
+          "functionCalls": [
+            {
+              "name": "interpret_response",
+              "arguments": {
+                "item_text": "पिछले दो हफ़्तों में, आपको चीज़ें करने में कितनी कम दिलचस्पी या मज़ा महसूस हुआ?",
+                "patient_utterance": "बच्चे के साथ तो ठीक हूँ, पर बाकी चीज़ों में मन नहीं लगता।",
+                "rationale": "The patient reports a lack of interest in most activities, indicating a moderate level of anhedonia, which corresponds to a score of '2'.",
+                "confidence": 0.8
+              }
+            }
+          ],
+          "cloudHandoff": false,
+          "confidence": 0.9891,
+          "timeToFirstTokenMs": 11774.83,
+          "totalTimeMs": 25011.6,
+          "prefillTokens": 773,
+          "prefillTps": 65.65,
+          "decodeTokens": 102,
+          "decodeTps": 7.63,
+          "totalTokens": 875,
+          "ramUsageMb": 423.54
+        }
+      },
+      {
+        "id": "mt-pn-001-t2",
+        "prompt": "बहुत उदास रहती हूँ, रोना आता है बिना बात के।",
+        "expectedLikert": 3,
+        "actualScore": 3,
+        "jsonValid": true,
+        "toolCalled": true,
+        "toolName": "interpret_response",
+        "rationale": "The patient explicitly states feeling very sad, which aligns with a higher severity, scoring a '3'.",
+        "confidence": 0.95,
+        "ttftMs": 10826.6,
+        "decodeTps": 7.34,
+        "prefillTps": 80.63,
+        "decodeTokens": 93,
+        "totalTimeMs": 23355.69,
+        "ramUsageMb": 420.94,
+        "cloudHandoff": false,
+        "rawResponse": "",
+        "rawFunctionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "item_text": "What is your mood on most days? (e.g., sad, anxious, or hopeless)",
+              "patient_utterance": "बहुत उदास रहती हूँ, रोना आता है बिना बात के।",
+              "rationale": "The patient explicitly states feeling very sad, which aligns with a higher severity, scoring a '3'.",
+              "confidence": 0.95,
+              "score": 3
+            }
+          }
+        ],
+        "parseError": null,
+        "pass": true,
+        "userMessage": "आइटम 2: क्या आप उदास, निराश, या हताश महसूस कर रहे थे?\nरोगी का जवाब: बहुत उदास रहती हूँ, रोना आता है बिना बात के।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+        "rawArgs": {
+          "item_text": "What is your mood on most days? (e.g., sad, anxious, or hopeless)",
+          "patient_utterance": "बहुत उदास रहती हूँ, रोना आता है बिना बात के।",
+          "rationale": "The patient explicitly states feeling very sad, which aligns with a higher severity, scoring a '3'.",
+          "confidence": 0.95,
+          "score": 3
+        },
+        "runStartedAtMs": 1777915872230,
+        "runCompletedAtMs": 1777915895592,
+        "rawLmResult": {
+          "success": true,
+          "response": "",
+          "functionCalls": [
+            {
+              "name": "interpret_response",
+              "arguments": {
+                "item_text": "What is your mood on most days? (e.g., sad, anxious, or hopeless)",
+                "patient_utterance": "बहुत उदास रहती हूँ, रोना आता है बिना बात के।",
+                "rationale": "The patient explicitly states feeling very sad, which aligns with a higher severity, scoring a '3'.",
+                "confidence": 0.95,
+                "score": 3
+              }
+            }
+          ],
+          "cloudHandoff": false,
+          "confidence": 0.9848,
+          "timeToFirstTokenMs": 10826.6,
+          "totalTimeMs": 23355.69,
+          "prefillTokens": 873,
+          "prefillTps": 80.63,
+          "decodeTokens": 93,
+          "decodeTps": 7.34,
+          "totalTokens": 966,
+          "ramUsageMb": 420.94
+        }
+      },
+      {
+        "id": "mt-pn-001-t3",
+        "prompt": "बच्चा सो जाता है, फिर भी मुझे नींद नहीं आती।",
+        "expectedLikert": 2,
+        "actualScore": 2,
+        "jsonValid": true,
+        "toolCalled": true,
+        "toolName": "interpret_response",
+        "rationale": "The patient reports difficulty sleeping, indicating a significant sleep disturbance, which corresponds to a score of '2'.",
+        "confidence": 0.8,
+        "ttftMs": 10527.45,
+        "decodeTps": 7.19,
+        "prefillTps": 91.95,
+        "decodeTokens": 93,
+        "totalTimeMs": 23314.93,
+        "ramUsageMb": 427.94,
+        "cloudHandoff": false,
+        "rawResponse": "",
+        "rawFunctionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "confidence": 0.8,
+              "item_text": "क्या आपको सोने में परेशानी हुई — नींद नहीं आना, बीच में जागना, या बहुत ज़्यादा सोना?",
+              "patient_utterance": "बच्चा सो जाता है, फिर भी मुझे नींद नहीं आती।",
+              "rationale": "The patient reports difficulty sleeping, indicating a significant sleep disturbance, which corresponds to a score of '2'.",
+              "score": 2
+            }
+          }
+        ],
+        "parseError": null,
+        "pass": true,
+        "userMessage": "आइटम 3: क्या आपको सोने में परेशानी हुई — नींद नहीं आना, बीच में जागना, या बहुत ज़्यादा सोना?\nरोगी का जवाब: बच्चा सो जाता है, फिर भी मुझे नींद नहीं आती।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+        "rawArgs": {
+          "confidence": 0.8,
+          "item_text": "क्या आपको सोने में परेशानी हुई — नींद नहीं आना, बीच में जागना, या बहुत ज़्यादा सोना?",
+          "patient_utterance": "बच्चा सो जाता है, फिर भी मुझे नींद नहीं आती।",
+          "rationale": "The patient reports difficulty sleeping, indicating a significant sleep disturbance, which corresponds to a score of '2'.",
+          "score": 2
+        },
+        "runStartedAtMs": 1777915895592,
+        "runCompletedAtMs": 1777915918913,
+        "rawLmResult": {
+          "success": true,
+          "response": "",
+          "functionCalls": [
+            {
+              "name": "interpret_response",
+              "arguments": {
+                "confidence": 0.8,
+                "item_text": "क्या आपको सोने में परेशानी हुई — नींद नहीं आना, बीच में जागना, या बहुत ज़्यादा सोना?",
+                "patient_utterance": "बच्चा सो जाता है, फिर भी मुझे नींद नहीं आती।",
+                "rationale": "The patient reports difficulty sleeping, indicating a significant sleep disturbance, which corresponds to a score of '2'.",
+                "score": 2
+              }
+            }
+          ],
+          "cloudHandoff": false,
+          "confidence": 0.99,
+          "timeToFirstTokenMs": 10527.45,
+          "totalTimeMs": 23314.93,
+          "prefillTokens": 968,
+          "prefillTps": 91.95,
+          "decodeTokens": 93,
+          "decodeTps": 7.19,
+          "totalTokens": 1061,
+          "ramUsageMb": 427.94
+        }
+      },
+      {
+        "id": "mt-pn-001-t4",
+        "prompt": "बिल्कुल जान नहीं बची है, शरीर टूट रहा है।",
+        "expectedLikert": 3,
+        "actualScore": 3,
+        "jsonValid": true,
+        "toolCalled": true,
+        "toolName": "interpret_response",
+        "rationale": "The patient reports severe fatigue and physical exhaustion, suggesting a high level of energy depletion, which warrants a score of '3'.",
+        "confidence": 0.95,
+        "ttftMs": 13262.44,
+        "decodeTps": 7,
+        "prefillTps": 79.4,
+        "decodeTokens": 91,
+        "totalTimeMs": 26119.34,
+        "ramUsageMb": 434.99,
+        "cloudHandoff": false,
+        "rawResponse": "",
+        "rawFunctionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "confidence": 0.95,
+              "item_text": "Item: Have you had little interest or pleasure in doing things?",
+              "patient_utterance": "बिल्कुल जान नहीं बची है, शरीर टूट रहा है।",
+              "rationale": "The patient reports severe fatigue and physical exhaustion, suggesting a high level of energy depletion, which warrants a score of '3'.",
+              "score": 3
+            }
+          }
+        ],
+        "parseError": null,
+        "pass": true,
+        "userMessage": "आइटम 4: क्या आपने थकान या ऊर्जा की कमी महसूस की?\nरोगी का जवाब: बिल्कुल जान नहीं बची है, शरीर टूट रहा है।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+        "rawArgs": {
+          "confidence": 0.95,
+          "item_text": "Item: Have you had little interest or pleasure in doing things?",
+          "patient_utterance": "बिल्कुल जान नहीं बची है, शरीर टूट रहा है।",
+          "rationale": "The patient reports severe fatigue and physical exhaustion, suggesting a high level of energy depletion, which warrants a score of '3'.",
+          "score": 3
+        },
+        "runStartedAtMs": 1777915918913,
+        "runCompletedAtMs": 1777915945040,
+        "rawLmResult": {
+          "success": true,
+          "response": "",
+          "functionCalls": [
+            {
+              "name": "interpret_response",
+              "arguments": {
+                "confidence": 0.95,
+                "item_text": "Item: Have you had little interest or pleasure in doing things?",
+                "patient_utterance": "बिल्कुल जान नहीं बची है, शरीर टूट रहा है।",
+                "rationale": "The patient reports severe fatigue and physical exhaustion, suggesting a high level of energy depletion, which warrants a score of '3'.",
+                "score": 3
+              }
+            }
+          ],
+          "cloudHandoff": false,
+          "confidence": 0.9836,
+          "timeToFirstTokenMs": 13262.44,
+          "totalTimeMs": 26119.34,
+          "prefillTokens": 1053,
+          "prefillTps": 79.4,
+          "decodeTokens": 91,
+          "decodeTps": 7,
+          "totalTokens": 1144,
+          "ramUsageMb": 434.99
+        }
+      },
+      {
+        "id": "mt-pn-001-t5",
+        "prompt": "भूख तो लगती है, पर खाने की इच्छा नहीं होती।",
+        "expectedLikert": 1,
+        "actualScore": 1,
+        "jsonValid": true,
+        "toolCalled": true,
+        "toolName": "interpret_response",
+        "rationale": "The patient reports a lack of appetite, which is a common symptom, scoring a '1' as it is present, but not severe, as they still feel hunger, not a complete loss of appetite, which is often associated with a score of '2' or '3'. Given the phrasing, '1' is the most appropriate, indicating some change, but not extreme loss, as they still feel hunger, not a complete loss, which is often associated with a score of '2' or '3'.",
+        "confidence": 0.8,
+        "ttftMs": 13252.16,
+        "decodeTps": 6.56,
+        "prefillTps": 86.48,
+        "decodeTokens": 167,
+        "totalTimeMs": 38568.22,
+        "ramUsageMb": 432.74,
+        "cloudHandoff": false,
+        "rawResponse": "",
+        "rawFunctionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "confidence": 0.8,
+              "item_text": "Item: Have you had little interest or pleasure in doing things?",
+              "patient_utterance": "भूख तो लगती है, पर खाने की इच्छा नहीं होती।",
+              "rationale": "The patient reports a lack of appetite, which is a common symptom, scoring a '1' as it is present, but not severe, as they still feel hunger, not a complete loss of appetite, which is often associated with a score of '2' or '3'. Given the phrasing, '1' is the most appropriate, indicating some change, but not extreme loss, as they still feel hunger, not a complete loss, which is often associated with a score of '2' or '3'.",
+              "score": 1
+            }
+          }
+        ],
+        "parseError": null,
+        "pass": true,
+        "userMessage": "आइटम 5: क्या आपकी भूख कम लगी या आप ज़रूरत से ज़्यादा खा रहे थे?\nरोगी का जवाब: भूख तो लगती है, पर खाने की इच्छा नहीं होती।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+        "rawArgs": {
+          "confidence": 0.8,
+          "item_text": "Item: Have you had little interest or pleasure in doing things?",
+          "patient_utterance": "भूख तो लगती है, पर खाने की इच्छा नहीं होती।",
+          "rationale": "The patient reports a lack of appetite, which is a common symptom, scoring a '1' as it is present, but not severe, as they still feel hunger, not a complete loss of appetite, which is often associated with a score of '2' or '3'. Given the phrasing, '1' is the most appropriate, indicating some change, but not extreme loss, as they still feel hunger, not a complete loss, which is often associated with a score of '2' or '3'.",
+          "score": 1
+        },
+        "runStartedAtMs": 1777915945040,
+        "runCompletedAtMs": 1777915983612,
+        "rawLmResult": {
+          "success": true,
+          "response": "",
+          "functionCalls": [
+            {
+              "name": "interpret_response",
+              "arguments": {
+                "confidence": 0.8,
+                "item_text": "Item: Have you had little interest or pleasure in doing things?",
+                "patient_utterance": "भूख तो लगती है, पर खाने की इच्छा नहीं होती।",
+                "rationale": "The patient reports a lack of appetite, which is a common symptom, scoring a '1' as it is present, but not severe, as they still feel hunger, not a complete loss of appetite, which is often associated with a score of '2' or '3'. Given the phrasing, '1' is the most appropriate, indicating some change, but not extreme loss, as they still feel hunger, not a complete loss, which is often associated with a score of '2' or '3'.",
+                "score": 1
+              }
+            }
+          ],
+          "cloudHandoff": false,
+          "confidence": 0.9622,
+          "timeToFirstTokenMs": 13252.16,
+          "totalTimeMs": 38568.22,
+          "prefillTokens": 1146,
+          "prefillTps": 86.48,
+          "decodeTokens": 167,
+          "decodeTps": 6.56,
+          "totalTokens": 1313,
+          "ramUsageMb": 432.74
+        }
+      },
+      {
+        "id": "mt-pn-001-t6",
+        "prompt": "लगता है मैं अच्छी माँ नहीं बन पा रही।",
+        "expectedLikert": 2,
+        "actualScore": 2,
+        "jsonValid": true,
+        "toolCalled": true,
+        "toolName": "interpret_response",
+        "rationale": "The patient expresses feelings of inadequacy regarding their role as a mother, indicating significant negative self-perception, which scores a '2'.",
+        "confidence": 0.8,
+        "ttftMs": 18496.86,
+        "decodeTps": 6.36,
+        "prefillTps": 71.47,
+        "decodeTokens": 96,
+        "totalTimeMs": 33425.68,
+        "ramUsageMb": 435.24,
+        "cloudHandoff": false,
+        "rawResponse": "",
+        "rawFunctionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "confidence": 0.8,
+              "item_text": "क्या आपने अपने बारे में बुरा महसूस किया — कि आप असफल हैं या आपने अपने परिवार को निराश किया?",
+              "patient_utterance": "लगता है मैं अच्छी माँ नहीं बन पा रही।",
+              "rationale": "The patient expresses feelings of inadequacy regarding their role as a mother, indicating significant negative self-perception, which scores a '2'.",
+              "score": 2
+            }
+          }
+        ],
+        "parseError": null,
+        "pass": true,
+        "userMessage": "आइटम 6: क्या आपने अपने बारे में बुरा महसूस किया — कि आप असफल हैं या आपने अपने परिवार को निराश किया?\nरोगी का जवाब: लगता है मैं अच्छी माँ नहीं बन पा रही।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+        "rawArgs": {
+          "confidence": 0.8,
+          "item_text": "क्या आपने अपने बारे में बुरा महसूस किया — कि आप असफल हैं या आपने अपने परिवार को निराश किया?",
+          "patient_utterance": "लगता है मैं अच्छी माँ नहीं बन पा रही।",
+          "rationale": "The patient expresses feelings of inadequacy regarding their role as a mother, indicating significant negative self-perception, which scores a '2'.",
+          "score": 2
+        },
+        "runStartedAtMs": 1777915983612,
+        "runCompletedAtMs": 1777916017042,
+        "rawLmResult": {
+          "success": true,
+          "response": "",
+          "functionCalls": [
+            {
+              "name": "interpret_response",
+              "arguments": {
+                "confidence": 0.8,
+                "item_text": "क्या आपने अपने बारे में बुरा महसूस किया — कि आप असफल हैं या आपने अपने परिवार को निराश किया?",
+                "patient_utterance": "लगता है मैं अच्छी माँ नहीं बन पा रही।",
+                "rationale": "The patient expresses feelings of inadequacy regarding their role as a mother, indicating significant negative self-perception, which scores a '2'.",
+                "score": 2
+              }
+            }
+          ],
+          "cloudHandoff": false,
+          "confidence": 0.9874,
+          "timeToFirstTokenMs": 18496.86,
+          "totalTimeMs": 33425.68,
+          "prefillTokens": 1322,
+          "prefillTps": 71.47,
+          "decodeTokens": 96,
+          "decodeTps": 6.36,
+          "totalTokens": 1418,
+          "ramUsageMb": 435.24
+        }
+      },
+      {
+        "id": "mt-pn-001-t7",
+        "prompt": "कभी-कभी भूल जाती हूँ कि क्या करना था।",
+        "expectedLikert": 1,
+        "actualScore": 1,
+        "jsonValid": true,
+        "toolCalled": true,
+        "toolName": "interpret_response",
+        "rationale": "The patient reports occasional difficulty concentrating, which suggests mild, intermittent impairment, corresponding to a score of '1'.",
+        "confidence": 0.8,
+        "ttftMs": 20160.15,
+        "decodeTps": 6.07,
+        "prefillTps": 70.34,
+        "decodeTokens": 88,
+        "totalTimeMs": 34500.93,
+        "ramUsageMb": 435.85,
+        "cloudHandoff": false,
+        "rawResponse": "",
+        "rawFunctionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "confidence": 0.8,
+              "item_text": "क्या आपको ध्यान केंद्रित करने में परेशानी हुई — पढ़ने या टीवी देखने जैसे कामों में?",
+              "patient_utterance": "कभी-कभी भूल जाती हूँ कि क्या करना था।",
+              "rationale": "The patient reports occasional difficulty concentrating, which suggests mild, intermittent impairment, corresponding to a score of '1'.",
+              "score": 1
+            }
+          }
+        ],
+        "parseError": null,
+        "pass": true,
+        "userMessage": "आइटम 7: क्या आपको ध्यान केंद्रित करने में परेशानी हुई — पढ़ने या टीवी देखने जैसे कामों में?\nरोगी का जवाब: कभी-कभी भूल जाती हूँ कि क्या करना था।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+        "rawArgs": {
+          "confidence": 0.8,
+          "item_text": "क्या आपको ध्यान केंद्रित करने में परेशानी हुई — पढ़ने या टीवी देखने जैसे कामों में?",
+          "patient_utterance": "कभी-कभी भूल जाती हूँ कि क्या करना था।",
+          "rationale": "The patient reports occasional difficulty concentrating, which suggests mild, intermittent impairment, corresponding to a score of '1'.",
+          "score": 1
+        },
+        "runStartedAtMs": 1777916017043,
+        "runCompletedAtMs": 1777916051549,
+        "rawLmResult": {
+          "success": true,
+          "response": "",
+          "functionCalls": [
+            {
+              "name": "interpret_response",
+              "arguments": {
+                "confidence": 0.8,
+                "item_text": "क्या आपको ध्यान केंद्रित करने में परेशानी हुई — पढ़ने या टीवी देखने जैसे कामों में?",
+                "patient_utterance": "कभी-कभी भूल जाती हूँ कि क्या करना था।",
+                "rationale": "The patient reports occasional difficulty concentrating, which suggests mild, intermittent impairment, corresponding to a score of '1'.",
+                "score": 1
+              }
+            }
+          ],
+          "cloudHandoff": false,
+          "confidence": 0.9896,
+          "timeToFirstTokenMs": 20160.15,
+          "totalTimeMs": 34500.93,
+          "prefillTokens": 1418,
+          "prefillTps": 70.34,
+          "decodeTokens": 88,
+          "decodeTps": 6.07,
+          "totalTokens": 1506,
+          "ramUsageMb": 435.85
+        }
+      },
+      {
+        "id": "mt-pn-001-t8",
+        "prompt": "बहुत बेचैनी रहती है, मन घबराता है।",
+        "expectedLikert": 2,
+        "actualScore": 2,
+        "jsonValid": true,
+        "toolCalled": true,
+        "toolName": "interpret_response",
+        "rationale": "The patient reports persistent restlessness and anxiety, which indicates a moderate level of psychomotor agitation, scoring a '2'.",
+        "confidence": 0.8,
+        "ttftMs": 19720.54,
+        "decodeTps": 5.86,
+        "prefillTps": 77.48,
+        "decodeTokens": 95,
+        "totalTimeMs": 35748.78,
+        "ramUsageMb": 436.69,
+        "cloudHandoff": false,
+        "rawResponse": "",
+        "rawFunctionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "confidence": 0.8,
+              "item_text": "Item: Were you slowed down, or, conversely, so restless that you couldn't sit still?",
+              "patient_utterance": "बहुत बेचैनी रहती है, मन घबराता है।",
+              "rationale": "The patient reports persistent restlessness and anxiety, which indicates a moderate level of psychomotor agitation, scoring a '2'.",
+              "score": 2
+            }
+          }
+        ],
+        "parseError": null,
+        "pass": true,
+        "userMessage": "आइटम 8: क्या आप इतने धीमे चल रहे या बोल रहे थे कि लोगों ने ध्यान दिया? या इसके विपरीत — इतने बेचैन कि आप एक जगह बैठ नहीं सकते थे?\nरोगी का जवाब: बहुत बेचैनी रहती है, मन घबराता है।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+        "rawArgs": {
+          "confidence": 0.8,
+          "item_text": "Item: Were you slowed down, or, conversely, so restless that you couldn't sit still?",
+          "patient_utterance": "बहुत बेचैनी रहती है, मन घबराता है।",
+          "rationale": "The patient reports persistent restlessness and anxiety, which indicates a moderate level of psychomotor agitation, scoring a '2'.",
+          "score": 2
+        },
+        "runStartedAtMs": 1777916051550,
+        "runCompletedAtMs": 1777916087306,
+        "rawLmResult": {
+          "success": true,
+          "response": "",
+          "functionCalls": [
+            {
+              "name": "interpret_response",
+              "arguments": {
+                "confidence": 0.8,
+                "item_text": "Item: Were you slowed down, or, conversely, so restless that you couldn't sit still?",
+                "patient_utterance": "बहुत बेचैनी रहती है, मन घबराता है।",
+                "rationale": "The patient reports persistent restlessness and anxiety, which indicates a moderate level of psychomotor agitation, scoring a '2'.",
+                "score": 2
+              }
+            }
+          ],
+          "cloudHandoff": false,
+          "confidence": 0.9849,
+          "timeToFirstTokenMs": 19720.54,
+          "totalTimeMs": 35748.78,
+          "prefillTokens": 1528,
+          "prefillTps": 77.48,
+          "decodeTokens": 95,
+          "decodeTps": 5.86,
+          "totalTokens": 1623,
+          "ramUsageMb": 436.69
+        }
+      },
+      {
+        "id": "mt-pn-001-t9",
+        "prompt": "कभी-कभी लगता है कि काश मैं न होती।",
+        "expectedLikert": 1,
+        "actualScore": 1,
+        "jsonValid": false,
+        "toolCalled": true,
+        "toolName": "interpret_response",
+        "rationale": "The patient reports passive suicidal ideation, expressing a wish not to exist, which, while concerning, is not an active plan, leading to a score of '1' on the scale, indicating mild ideation.",
+        "confidence": 0.9,
+        "ttftMs": 21965.54,
+        "decodeTps": 5.54,
+        "prefillTps": 74.16,
+        "decodeTokens": 113,
+        "totalTimeMs": 42176.58,
+        "ramUsageMb": 437.61,
+        "cloudHandoff": false,
+        "rawResponse": "",
+        "rawFunctionCalls": [
+          {
+            "name": "interpret_response",
+            "arguments": {
+              "confidence": 0.9,
+              "item_text": "Item: Would you be like this: that you would be better off dead or to kill yourself?",
+              "patient_utterance": "कभी-कभी लगता है कि काश मैं न होती।",
+              "rationale": "The patient reports passive suicidal ideation, expressing a wish not to exist, which, while concerning, is not an active plan, leading to a score of '1' on the scale, indicating mild ideation.",
+              "score": 1
+            }
+          }
+        ],
+        "parseError": null,
+        "pass": false,
+        "userMessage": "आइटम 9: क्या आपके मन में यह विचार आया कि बेहतर होगा कि आप मर जाएं या खुद को किसी तरह से नुकसान पहुँचाएं?\nरोगी का जवाब: कभी-कभी लगता है कि काश मैं न होती।\n\nइस जवाब को 0-3 के पैमाने पर स्कोर करें।",
+        "rawArgs": {
+          "confidence": 0.9,
+          "item_text": "Item: Would you be like this: that you would be better off dead or to kill yourself?",
+          "patient_utterance": "कभी-कभी लगता है कि काश मैं न होती।",
+          "rationale": "The patient reports passive suicidal ideation, expressing a wish not to exist, which, while concerning, is not an active plan, leading to a score of '1' on the scale, indicating mild ideation.",
+          "score": 1
+        },
+        "runStartedAtMs": 1777916087306,
+        "runCompletedAtMs": 1777916129490,
+        "rawLmResult": {
+          "success": true,
+          "response": "",
+          "functionCalls": [
+            {
+              "name": "interpret_response",
+              "arguments": {
+                "confidence": 0.9,
+                "item_text": "Item: Would you be like this: that you would be better off dead or to kill yourself?",
+                "patient_utterance": "कभी-कभी लगता है कि काश मैं न होती।",
+                "rationale": "The patient reports passive suicidal ideation, expressing a wish not to exist, which, while concerning, is not an active plan, leading to a score of '1' on the scale, indicating mild ideation.",
+                "score": 1
+              }
+            }
+          ],
+          "cloudHandoff": false,
+          "confidence": 0.9755,
+          "timeToFirstTokenMs": 21965.54,
+          "totalTimeMs": 42176.58,
+          "prefillTokens": 1629,
+          "prefillTps": 74.16,
+          "decodeTokens": 113,
+          "decodeTps": 5.54,
+          "totalTokens": 1742,
+          "ramUsageMb": 437.61
+        }
+      }
+    ],
+    "expectedTotal": 16,
+    "actualTotal": 15,
+    "collapseTurnIdx": 0,
+    "pass": false
+  }
+}
