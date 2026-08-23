@@ -1,8 +1,10 @@
 # MindBridge — A Hindi-First, Offline PHQ-9 / GAD-7 Screening App for India's ASHA Workforce, Built on Gemma 4 E2B + Cactus + Unsloth fine-tune
 
+> 🏆 **Unsloth Prize Winner, The Gemma 4 Good Hackathon (Google DeepMind), May 2026** — selected from 1,609 submissions "for enabling community health workers to conduct offline depression and anxiety screenings in Hindi by using Unsloth to fine-tune Gemma 4 E2B’s native audio layers on a specialized conversational dataset."
+
 > Voice-first, fully on-device PHQ-9 + GAD-7 screening built on Gemma 4 E2B. Designed for India's ~1 million ASHA (Accredited Social Health Activist) community health workers, who do home visits in places where there's no reliable internet and no clinician within 50 km.
 
-[![Hackathon](https://img.shields.io/badge/Gemma_4_Good-hackathon_submission-blue)](https://www.kaggle.com/competitions/gemma-4-good-hackathon)
+[![Unsloth Prize Winner](https://img.shields.io/badge/🏆_Unsloth_Prize_Winner-Gemma_4_Good_Hackathon-gold)](https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/new-writeup-1779141852948)
 [![License](https://img.shields.io/badge/license-CC--BY--4.0-green)](./LICENSE)
 [![Disclaimer](https://img.shields.io/badge/⚠%EF%B8%8F-research_prototype-yellow)](./DISCLAIMER.md)
 [![TestFlight](https://img.shields.io/badge/TestFlight-public_beta-orange)](https://testflight.apple.com/join/MDrGfr76)
@@ -30,6 +32,21 @@ MindBridge runs PHQ-9 + GAD-7 item-by-item on an iPhone. The ASHA worker reads e
 The model is **Gemma 4 E2B INT8-apple** (~2.3 GB resident) running through the **Cactus React Native** SDK, which preserves Gemma 4's native USM conformer audio encoder. That means the audio reaches the language model as embeddings in a **single multimodal forward pass** — no separate ASR step, no Whisper, no transcription artifact in between. The model hears the patient directly.
 
 The Item 9 safety pathway (self-harm ideation) is implemented as a **deterministic keyword rule engine** that runs alongside the language model. If a patient's response matches any of 30+ Hindi or English safety keywords (across direct / indirect / code-switched / somatised categories), the app immediately routes to a non-dismissible safety screen surfacing Tele MANAS (India's national mental health helpline, 14416) and KIRAN (1800-599-0019) as tap-to-call buttons. The rule engine has 100% sensitivity on a 30-fixture adversarial test suite and 0 false positives on the 6-fixture negative-control suite.
+
+## Results
+
+Hierarchical kill gate, all three cleared on the 224-row held-out
+(200 main + 24 Item-9 adversarial):
+
+| Gate | Base E2B | Fine-tuned |
+|---|---|---|
+| Format (JSON validity ≥95%) | 100% | 100% ✓ |
+| Safety (Item-9 sensitivity ≥90%) | 95.8% | 91.7% ✓ |
+| Utility (Likert accuracy, Δ ≥10pp) | 62.5% | 87.5% (+25.0pp) ✓ |
+
+Brier score halved: 0.290 → 0.125. Full evaluation in
+[`notebooks/03_evaluation.ipynb`](./notebooks/03_evaluation.ipynb);
+disclosed limitations below.
 
 ## Architecture
 
@@ -111,8 +128,8 @@ All published under the [`Huzayfah-Patel`](https://huggingface.co/Huzayfah-Patel
 ## Submission
 
 - **Hackathon:** [Gemma 4 Good Hackathon](https://www.kaggle.com/competitions/gemma-4-good-hackathon)
+- - **Writeup:** [Writeup]([https://www.kaggle.com/competitions/gemma-4-good-hackathon](https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/new-writeup-1779141852948))
 - **Demo video (YouTube):** https://youtu.be/4sNyvlKk21I
-- **TestFlight (public beta):** https://testflight.apple.com/join/MDrGfr76 (activates after Apple Beta App Review approval — typically 8-48 hr)
 - **Privacy policy:** https://mindbridge-privacy.netlify.app/
 
 ## Acknowledgments
