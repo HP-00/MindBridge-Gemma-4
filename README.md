@@ -7,7 +7,6 @@
 [![Unsloth Prize Winner](https://img.shields.io/badge/🏆_Unsloth_Prize_Winner-Gemma_4_Good_Hackathon-gold)](https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/new-writeup-1779141852948)
 [![License](https://img.shields.io/badge/license-CC--BY--4.0-green)](./LICENSE)
 [![Disclaimer](https://img.shields.io/badge/⚠%EF%B8%8F-research_prototype-yellow)](./DISCLAIMER.md)
-[![TestFlight](https://img.shields.io/badge/TestFlight-public_beta-orange)](https://testflight.apple.com/join/MDrGfr76)
 [![YouTube](https://img.shields.io/badge/demo-YouTube-red)](https://youtu.be/4sNyvlKk21I)
 [![HuggingFace](https://img.shields.io/badge/datasets%20+%20models-Hugging_Face-yellow)](https://huggingface.co/Huzayfah-Patel)
 
