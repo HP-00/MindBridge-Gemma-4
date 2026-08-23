@@ -150,3 +150,7 @@ This project is released under [Creative Commons Attribution 4.0 International (
 - **Synthetic training data.** All examples are co-authored by clinician + native Hindi speaker; no real patient data was used in training or evaluation. The 200 main held-out rows are in-distribution with the teacher model that generated training data (the 22 Item-9 adversarial rows are genuinely independent single-source).
 - **Hardware envelope.** The native audio path is reliable on iPhone 15 Pro + 16 Pro + 17 Pro (8 GB+ RAM). Older devices (iPhone 14 Pro Max and below, 6 GB) gracefully degrade to Likert-button-only screening because the per-process memory ceiling can't hold the audio encoder activations.
 - **Single dialect anchor.** Personas are anchored to rural UP / Bihar Hindi-speaking populations. South Indian + Marathi + Bengali variants are out of scope for this release.
+
+---
+
+More of my clinical AI work: [github.com/HP-00](https://github.com/HP-00) · [Hugging Face](https://huggingface.co/Huzayfah-Patel) · [CAP-CDSS](https://github.com/HP-00/CAP-CDSS-MedGemma)
