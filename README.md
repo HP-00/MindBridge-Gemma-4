@@ -127,9 +127,10 @@ All published under the [`Huzayfah-Patel`](https://huggingface.co/Huzayfah-Patel
 
 ## Submission
 
-- **Hackathon:** [Gemma 4 Good Hackathon](https://www.kaggle.com/competitions/gemma-4-good-hackathon)
-- **Writeup:** [Writeup](https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/new-writeup-1779141852948)
+- **Winning writeup (Kaggle):** https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/new-writeup-1779141852948
+- **Hackathon:** [The Gemma 4 Good Hackathon](https://www.kaggle.com/competitions/gemma-4-good-hackathon)
 - **Demo video (YouTube):** https://youtu.be/4sNyvlKk21I
+- **TestFlight:** public beta available on request
 - **Privacy policy:** https://mindbridge-privacy.netlify.app/
 
 ## Acknowledgments
